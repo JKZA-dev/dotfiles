@@ -12,9 +12,26 @@ readonly OS
 
 log() { printf '\033[0;34m[INFO]\033[0m %s\n' "$1"; }
 ok() { printf '\033[0;32m[OK]\033[0m %s\n' "$1"; }
+warn() { printf '\033[0;33m[WARN]\033[0m %s\n' "$1" >&2; }
 die() {
     printf '\033[0;31m[ERROR]\033[0m %s\n' "$1" >&2
     exit 1
+}
+
+# Under sudo, $HOME is /root, so the repo, links and user settings would all land in root's home.
+refuse_root() {
+    [[ $EUID -ne 0 ]] || die "Do not run this script as root or with sudo; it asks for sudo itself where needed."
+}
+
+# Ansible's become only recognises a password prompt; pam_fprintd's fingerprint prompt makes it time out.
+warn_fingerprint_sudo() {
+    local features
+    [[ $OS == Linux ]] && command -v authselect >/dev/null || return 0
+    features=$(authselect current 2>/dev/null) || return 0
+    grep -qx -- '- with-fingerprint' <<<"$features" || return 0
+    warn "Fingerprint authentication is enabled for sudo; Ansible tasks with become will time out."
+    warn "Disable it for this run:   sudo authselect disable-feature with-fingerprint"
+    warn "Re-enable it afterwards:   sudo authselect enable-feature with-fingerprint"
 }
 
 ask_yn() {
@@ -121,7 +138,9 @@ switch_remote_to_ssh() {
 }
 
 main() {
+    refuse_root
     { : </dev/tty; } 2>/dev/null || die "This script is interactive and needs a TTY. Over SSH, use: ssh -t"
+    warn_fingerprint_sudo
 
     ask_questions
     install_prerequisites

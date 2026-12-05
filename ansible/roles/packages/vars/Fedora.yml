@@ -30,8 +30,9 @@ packages_native: # dnf
     - gcc
     - make
     - tree-sitter-cli
-    - nodejs
-    - npm
+    # File paths accept any installed Node stream instead of forcing the default one.
+    - /usr/bin/node
+    - /usr/bin/npm
     - gh
   desktop:
     - gimp

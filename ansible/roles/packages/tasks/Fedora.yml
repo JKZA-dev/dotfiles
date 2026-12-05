@@ -1,12 +1,26 @@
 ---
 - name: Enable RPM Fusion free and nonfree
-  become: true
-  ansible.builtin.dnf5:
-    name:
-      - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts.distribution_major_version }}.noarch.rpm"
-      - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts.distribution_major_version }}.noarch.rpm"
-    state: present
   when: packages_rpmfusion
+  become: true
+  block:
+    # The release RPMs carry their own signing keys, so dnf5 cannot verify them until those keys are imported.
+    - name: Install packaged third-party signing keys
+      ansible.builtin.dnf5:
+        name: distribution-gpg-keys
+        state: present
+
+    - name: Import RPM Fusion signing keys
+      ansible.builtin.rpm_key:
+        key: "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-{{ item }}-fedora-{{ ansible_facts.distribution_major_version }}"
+        state: present
+      loop: [free, nonfree]
+
+    - name: Install RPM Fusion release packages
+      ansible.builtin.dnf5:
+        name:
+          - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts.distribution_major_version }}.noarch.rpm"
+          - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts.distribution_major_version }}.noarch.rpm"
+        state: present
 
 # - name: Add Microsoft Edge repository
 #   become: true
