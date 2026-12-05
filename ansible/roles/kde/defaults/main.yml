@@ -6,3 +6,4 @@ kde_splash:
   layout: full # logo | full | info
   background: transparent
 kde_konsave: "{{ ansible_facts.user_dir }}/.local/bin/konsave"
+kde_profile_state: "{{ ansible_facts.user_dir }}/.local/state/dotfiles/kde-profile.sha256"

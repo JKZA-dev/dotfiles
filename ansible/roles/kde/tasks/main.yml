@@ -48,12 +48,14 @@
   failed_when: false # exits non-zero while no profile exists
   register: kde_profiles
 
+# konsave -i refuses existing names, so a changed profile is removed and re-imported; a checksum keeps reruns idempotent.
 - name: Import KDE profile
-  when: kde_profile not in kde_profiles.stdout
   block:
+    # Build steps only touch a temporary directory, so they never report a change.
     - name: Create build directory
       ansible.builtin.tempfile:
         state: directory
+      changed_when: false
       register: kde_build
 
     - name: Copy profile to build directory
@@ -62,6 +64,7 @@
         dest: "{{ kde_build.path }}/profile/"
         remote_src: true
         mode: preserve
+      changed_when: false
 
     - name: Find files with home placeholders
       ansible.builtin.command: grep -rlIF __HOME__ {{ kde_build.path }}/profile
@@ -77,22 +80,60 @@
       loop: "{{ kde_placeholders.stdout_lines }}"
       loop_control:
         label: "{{ item | basename }}"
+      changed_when: false
 
-    - name: Pack profile
-      community.general.archive:
-        path: "{{ kde_build.path }}/profile/*"
-        dest: "{{ kde_build.path }}/{{ kde_profile }}.knsv"
-        format: zip
-        mode: "0644"
+    - name: Checksum rendered profile
+      ansible.builtin.shell:
+        cmd: set -o pipefail && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+        chdir: "{{ kde_build.path }}/profile"
+        executable: /bin/bash
+      changed_when: false
+      register: kde_profile_checksum
 
-    - name: Import profile into konsave
-      ansible.builtin.command: "{{ kde_konsave }} -i {{ kde_build.path }}/{{ kde_profile }}.knsv"
-      changed_when: true
+    - name: Read checksum of last import
+      ansible.builtin.command: cat {{ kde_profile_state }}
+      changed_when: false
+      failed_when: false # missing before the first import
+      register: kde_profile_imported
+
+    - name: Re-import changed profile
+      when: >-
+        kde_profile not in kde_profiles.stdout
+        or kde_profile_imported.stdout != kde_profile_checksum.stdout
+      block:
+        - name: Pack profile
+          community.general.archive:
+            path: "{{ kde_build.path }}/profile/*"
+            dest: "{{ kde_build.path }}/{{ kde_profile }}.knsv"
+            format: zip
+            mode: "0644"
+
+        - name: Remove outdated profile from konsave
+          ansible.builtin.command: "{{ kde_konsave }} -r {{ kde_profile }}"
+          changed_when: true
+          when: kde_profile in kde_profiles.stdout
+
+        - name: Import profile into konsave
+          ansible.builtin.command: "{{ kde_konsave }} -i {{ kde_build.path }}/{{ kde_profile }}.knsv"
+          changed_when: true
+
+        - name: Create state directory
+          ansible.builtin.file:
+            path: "{{ kde_profile_state | dirname }}"
+            state: directory
+            mode: "0755"
+
+        - name: Record checksum of imported profile
+          ansible.builtin.copy:
+            content: "{{ kde_profile_checksum.stdout }}\n"
+            dest: "{{ kde_profile_state }}"
+            mode: "0644"
   always:
     - name: Remove build directory
       ansible.builtin.file:
         path: "{{ kde_build.path }}"
         state: absent
+      changed_when: false
       when: kde_build.path is defined
 
 - name: Apply KDE profile
