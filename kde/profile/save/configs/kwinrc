@@ -26,16 +26,27 @@ MarkWindowsTranslucent=false
 Squircleness=0.7
 
 [Script-krohnkite]
+binaryTreeLayoutOrder=0
+cascadeLayoutOrder=0
+columnsLayoutOrder=3
+floatingLayoutOrder=4
 logFilteredWindows=true
 logNewWindows=true
 logUnmanagedWindows=true
 logging=true
 noTileBorder=true
+quarterLayoutOrder=0
 screenGapBetween=10
 screenGapBottom=4
 screenGapLeft=4
 screenGapRight=4
 screenGapTop=4
+spiralLayoutOrder=1
+spreadLayoutOrder=0
+stackedLayoutOrder=0
+stairLayoutOrder=0
+threeColumnLayoutOrder=0
+tileLayoutOrder=0
 
 [Tiling][417c9c8b-2394-59d9-ac50-96847d89697e]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -46,6 +57,18 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 [Tiling][53803f86-ca1e-5b19-bbc1-dddfea041f4e]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][22ac9529-e718-41ea-a012-873695673fb8]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][2d8d43ee-2d6d-4e65-8dfa-416f10dece08]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][41d92930-e196-4ad3-ac8a-949d8190109a]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -54,6 +77,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][9190245d-3b08-40dd-9a47-b835685d1340]
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][a9ab2e28-d9f1-4b17-af47-b16bd3868f3f]
+padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][8df3513d-5a0c-4af7-977f-d8831e42c72b][bcd55878-0d83-4b88-a9ae-b91054b2a997]

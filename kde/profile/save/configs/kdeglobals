@@ -3,10 +3,10 @@ ChangeSelectionColor=
 Color=56,56,56
 ColorAmount=0
 ColorEffect=0
-ContrastAmount=0.6000000000000001
+ContrastAmount=0.65
 ContrastEffect=1
 Enable=
-IntensityAmount=0.2
+IntensityAmount=0.1
 IntensityEffect=2
 
 [ColorEffects:Inactive]
@@ -106,7 +106,7 @@ ForegroundVisited=155,89,182
 
 [Colors:View]
 BackgroundAlternate=247,247,247
-BackgroundNormal=245,245,245
+BackgroundNormal=255,255,255
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
@@ -120,7 +120,7 @@ ForegroundVisited=155,89,182
 
 [Colors:Window]
 BackgroundAlternate=227,229,231
-BackgroundNormal=228,229,230
+BackgroundNormal=239,240,241
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
@@ -139,7 +139,7 @@ Splitter State=\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x8c\
 
 [General]
 BrowserApplication=microsoft-edge.desktop
-ColorSchemeHash=c77247aa775be6c51c9abbc44951be02552ae115
+ColorSchemeHash=9980f09638f2f885144ced7c6086ae56addf7c8c
 
 [KDE]
 LookAndFeelPackage=org.kde.breezetwilight.desktop

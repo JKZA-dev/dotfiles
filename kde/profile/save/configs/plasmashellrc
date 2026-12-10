@@ -1,3 +1,30 @@
+[PlasmaViews][Panel 129]
+floating=0
+panelOpacity=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 129][Defaults]
+thickness=27
+
+[PlasmaViews][Panel 164]
+floating=0
+panelOpacity=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 164][Defaults]
+thickness=27
+
+[PlasmaViews][Panel 199]
+alignment=1
+floating=1
+panelLengthMode=1
+panelOpacity=2
+panelVisibility=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 199][Defaults]
+thickness=44
+
 [PlasmaViews][Panel 2]
 alignment=1
 floating=1
@@ -7,6 +34,39 @@ panelVisibility=2
 shell=org.kde.plasma.desktop
 
 [PlasmaViews][Panel 2][Defaults]
+thickness=44
+
+[PlasmaViews][Panel 203]
+alignment=1
+floating=1
+panelLengthMode=1
+panelOpacity=2
+panelVisibility=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 203][Defaults]
+thickness=44
+
+[PlasmaViews][Panel 207]
+alignment=1
+floating=1
+panelLengthMode=1
+panelOpacity=2
+panelVisibility=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 207][Defaults]
+thickness=44
+
+[PlasmaViews][Panel 211]
+alignment=1
+floating=1
+panelLengthMode=1
+panelOpacity=2
+panelVisibility=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 211][Defaults]
 thickness=44
 
 [PlasmaViews][Panel 27]
